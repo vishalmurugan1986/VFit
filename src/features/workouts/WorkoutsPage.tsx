@@ -200,7 +200,7 @@ function RoutineCard({
         </Link>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex gap-1" aria-label={`Planned days: ${routine.days?.length ? '' : 'none'}`}>
           {orderedWeekdays(weekStartsOn).map((d) => {
             const on = routine.days?.includes(d.day)

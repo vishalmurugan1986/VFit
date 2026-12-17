@@ -165,23 +165,26 @@ export default function ExerciseDetailPage() {
         </EmptyState>
       ) : (
         <>
-          <Card className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {kind === 'weight' && (
-              <>
-                <Stat label="Best e1RM" value={fmtNum(kgTo(bestE1rm, unit))} unit={unit} />
-                <Stat label="Heaviest" value={fmtNum(kgTo(heaviest, unit), 1)} unit={unit} />
-                <Stat label="Best set" value={bestSet ? formatSet(bestSet, kind, unit) : '–'} />
-              </>
-            )}
-            {kind === 'bodyweight' && (
-              <>
-                <Stat label="Most reps" value={mostReps} />
-                <Stat label="Total reps" value={fmtNum(totalReps)} />
-              </>
-            )}
-            {kind === 'time' && <Stat label="Longest" value={formatClock(longest)} />}
-            <Stat label="Sessions" value={rows.length} />
-          </Card>
+          {/* Four across only when the card itself is wide; the tablet sidebar leaves too little room in portrait. */}
+          <div className="@container">
+            <Card className="grid grid-cols-2 gap-4 @lg:grid-cols-4">
+              {kind === 'weight' && (
+                <>
+                  <Stat label="Best e1RM" value={fmtNum(kgTo(bestE1rm, unit))} unit={unit} />
+                  <Stat label="Heaviest" value={fmtNum(kgTo(heaviest, unit), 1)} unit={unit} />
+                  <Stat label="Best set" value={bestSet ? formatSet(bestSet, kind, unit) : '–'} />
+                </>
+              )}
+              {kind === 'bodyweight' && (
+                <>
+                  <Stat label="Most reps" value={mostReps} />
+                  <Stat label="Total reps" value={fmtNum(totalReps)} />
+                </>
+              )}
+              {kind === 'time' && <Stat label="Longest" value={formatClock(longest)} />}
+              <Stat label="Sessions" value={rows.length} />
+            </Card>
+          </div>
 
           <Card className="mt-3">
             <div className="mb-3 flex flex-wrap items-start justify-between gap-2">

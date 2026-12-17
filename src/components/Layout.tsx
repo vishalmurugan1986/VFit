@@ -5,7 +5,7 @@ import { cn } from '../lib/cn'
 import { ErrorBoundary } from './ErrorBoundary'
 import { Logo } from './Logo'
 import { PwaPrompt } from './PwaPrompt'
-import { RestTimerBar } from './RestTimer'
+import { RestTimerBar, useRestTimer } from './RestTimer'
 import { ToastStack } from './toast'
 import { PageLoading } from './ui'
 
@@ -34,6 +34,8 @@ const NAV: NavItem[] = [
 export function Layout() {
   const { pathname } = useLocation()
   const navType = useNavigationType()
+  // While the rest timer floats at the bottom, leave room so the end of the page can scroll above it.
+  const resting = useRestTimer().state !== null
 
   // New screens start at the top; back/forward keeps the browser's own scroll position.
   useEffect(() => {
@@ -47,7 +49,12 @@ export function Layout() {
 
       <Sidebar pathname={pathname} />
 
-      <main className="min-w-0 flex-1 overflow-x-clip pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+7rem)] md:pb-16">
+      <main
+        className={cn(
+          'min-w-0 flex-1 overflow-x-clip pt-[env(safe-area-inset-top)]',
+          resting ? 'pb-[calc(env(safe-area-inset-bottom)+12rem)] md:pb-36' : 'pb-[calc(env(safe-area-inset-bottom)+7rem)] md:pb-16',
+        )}
+      >
         <div className="mx-auto w-full max-w-3xl px-4 md:px-8">
           <ErrorBoundary key={pathname}>
             <Suspense fallback={<PageLoading />}>

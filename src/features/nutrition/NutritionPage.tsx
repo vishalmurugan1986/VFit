@@ -181,7 +181,7 @@ export default function NutritionPage() {
         />
         <p className="mt-2 flex flex-wrap justify-between gap-x-3 text-footnote text-ink-2">
           <span>Target {fmtNum(targets.calories)} kcal</span>
-          <Link to="/goal" className="text-accent-ink active:opacity-60">
+          <Link to="/goal" className="relative text-accent-ink before:absolute before:-inset-x-2 before:-inset-y-3 before:content-[''] active:opacity-60">
             {targetNote}
           </Link>
         </p>
@@ -191,7 +191,7 @@ export default function NutritionPage() {
           {nutrients.map((m) => (
             <div key={m.label} className="contents">
               <span className="text-subhead">{m.label}</span>
-              <Meter value={m.value} max={m.target} height={6} color="var(--nutrition)" label={`${m.label} eaten against your target`} />
+              <Meter value={m.value} max={m.target} height={6} color={MACRO_COLOR[m.label] ?? 'var(--ink-2)'} label={`${m.label} eaten against your target`} />
               <span className="text-right text-footnote text-ink-2 tabular-nums">
                 <span className="font-semibold text-ink">{fmtNum(m.value)}</span> / {fmtNum(m.target)} g
               </span>
@@ -341,6 +341,9 @@ export default function NutritionPage() {
     </>
   )
 }
+
+/** Protein keeps its cyan from Today; carbs and fat stay neutral grey. */
+const MACRO_COLOR: Record<string, string> = { Protein: 'var(--stand)' }
 
 const BADGE: Partial<Record<MealState, { text: string; className: string }>> = {
   eaten: { text: 'Eaten, not logged', className: 'text-accent-ink' },

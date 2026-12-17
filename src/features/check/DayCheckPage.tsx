@@ -89,7 +89,7 @@ export default function DayCheckPage() {
       <WeekStrip end={today} selected={date} onPick={go} />
 
       <p className="mt-4 text-center text-footnote text-ink-2">
-        An alarm can remind you at bedtime: <Link to="/alarm" className="text-accent-ink hover:underline">Alarms</Link>.
+        An alarm can remind you at bedtime: <Link to="/alarm" className="relative text-accent-ink before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline">Alarms</Link>.
       </p>
 
       <FoodSheet open={food.open} onClose={() => setFood({ open: false })} date={date} meal={food.meal} />

@@ -99,6 +99,7 @@ export default function TodayPage() {
   /* Body */
   const latest = weighIns?.[0]
   const weighInsAsc = [...(weighIns ?? [])].reverse()
+  const sparkValues = weighInsAsc.slice(-12).map((e) => e.weightKg ?? 0)
   const monthAgo = latest ? valueOnOrBefore(weighInsAsc, addDays(latest.date, -30), (e) => e.weightKg) : null
   const weightChange = latest?.weightKg != null && monthAgo != null ? latest.weightKg - monthAgo : null
   const currentBmi = latest?.weightKg != null && facts?.heightCm != null ? bmi(latest.weightKg, facts.heightCm) : null
@@ -257,10 +258,11 @@ export default function TodayPage() {
         </>
       )}
 
+      {/* Side by side on wider screens; both cards stretch to the taller one so the row ends evenly. */}
       <div className="md:grid md:grid-cols-2 md:gap-3">
-        <div>
+        <div className="flex flex-col">
           <SectionHeader title="This week" />
-          <Card>
+          <Card className="flex-1">
             <div className="grid grid-cols-7 gap-1">
               {days.map((d) => {
                 const s = strengthDays.has(d)
@@ -307,12 +309,12 @@ export default function TodayPage() {
           </Card>
         </div>
 
-        <div>
+        <div className="flex flex-col">
           <SectionHeader title="Body" action={<SectionLink to="/body">Show All</SectionLink>} />
           {latest?.weightKg != null ? (
             <Link
               to="/body"
-              className="flex items-end justify-between gap-3 rounded-xl bg-surface p-4 transition-colors active:bg-surface-2"
+              className="flex flex-1 items-end justify-between gap-3 rounded-xl bg-surface p-4 transition-colors active:bg-surface-2 md:flex-col md:items-stretch"
             >
               <div className="min-w-0">
                 <p className="font-rounded text-title1 font-semibold">
@@ -330,21 +332,28 @@ export default function TodayPage() {
                   </p>
                 )}
               </div>
-              <Sparkline values={weighInsAsc.slice(-12).map((e) => e.weightKg ?? 0)} color="var(--body)" />
+              <span className="md:hidden">
+                <Sparkline values={sparkValues} color="var(--body)" />
+              </span>
+              <span className="hidden self-end md:block">
+                <Sparkline values={sparkValues} color="var(--body)" width={200} height={64} />
+              </span>
             </Link>
           ) : (
-            <EmptyState
-              icon={<Gauge />}
-              title="No weigh-ins yet"
-              action={
-                <Button size="sm" variant="tinted" onClick={() => setSheet('body')}>
-                  <Plus />
-                  Log weight
-                </Button>
-              }
-            >
-              Log your weight and height to see your trend and BMI.
-            </EmptyState>
+            <div className="flex-1 *:h-full">
+              <EmptyState
+                icon={<Gauge />}
+                title="No weigh-ins yet"
+                action={
+                  <Button size="sm" variant="tinted" onClick={() => setSheet('body')}>
+                    <Plus />
+                    Log weight
+                  </Button>
+                }
+              >
+                Log your weight and height to see your trend and BMI.
+              </EmptyState>
+            </div>
           )}
         </div>
       </div>
